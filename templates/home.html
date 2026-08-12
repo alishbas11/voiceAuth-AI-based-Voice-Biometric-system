@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+    <span class="eyebrow">🎤 NEXT-GENERATION VOICE BIOMETRICS</span>
+    <h1>Your voice is<br>your key.</h1>
+    <p>
+        VoxLock makes identity verification effortless, private, and
+        accurate — powered by ECAPA-TDNN speaker embeddings. Register a voiceprint,
+        then authenticate against it in real time.
+    </p>
+</div>
+<div class="stats">
+    <div class="stat">
+        <div class="stat-value">192-d</div>
+        <div class="stat-label">Voice Embedding</div>
+    </div>
+    <div class="stat">
+        <div class="stat-value">~2.3%</div>
+        <div class="stat-label">Equal Error Rate</div>
+    </div>
+    <div class="stat">
+        <div class="stat-value">Cosine</div>
+        <div class="stat-label">Similarity Scoring</div>
+    </div>
+</div>
+<div class="feature-cards">
+    <div class="feature-card">
+        <div class="icon">🎙️</div>
+        <h3>01 / Register — Teach us your voice</h3>
+        <p>Record a few short samples and create a voice profile that is uniquely yours.</p>
+        <a href="/register">Set up a profile</a>
+    </div>
+    <div class="feature-card">
+        <div class="icon">🛡️</div>
+        <h3>02 / Authenticate — Verify in a moment</h3>
+        <p>Speak naturally and let our model compare your voice with precision.</p>
+        <a href="/authenticate">Verify your identity</a>
+    </div>
+</div>
+{% endblock %}

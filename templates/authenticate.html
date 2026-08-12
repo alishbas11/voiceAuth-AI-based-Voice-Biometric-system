@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block content %}
+<span class="eyebrow" style="margin-bottom:14px;">🛡️ SECURE AUTHENTICATION</span>
+<h1>Say hello to verify.</h1>
+<p>Speak naturally. We'll compare your voice with your registered profile in real time.</p>
+
+{% if error %}
+<div class="message error">{{ error }}</div>
+{% endif %}
+{% if result %}
+    {% if result.authenticated %}
+    <div class="message success">
+        ✅ Access Granted<br>
+        Confidence Score: {{ result.confidence }}<br>
+        Threshold Used: {{ result.threshold }}
+    </div>
+    {% else %}
+    <div class="message error">
+        ❌ Access Denied<br>
+        Confidence Score: {{ result.confidence }}<br>
+        Threshold Used: {{ result.threshold }}
+    </div>
+    {% endif %}
+{% endif %}
+
+{% if users %}
+{% if challenge_sentence %}
+<div class="challenge-box">
+    <p class="challenge-label">Challenge sentence · read this aloud</p>
+    <p class="challenge-text">{{ challenge_sentence }}</p>
+</div>
+{% endif %}
+
+<form method="POST" enctype="multipart/form-data" id="authForm">
+    <label for="username">Choose a profile</label>
+    <select name="username" id="username" required>
+        {% for user in users %}
+        <option value="{{ user }}" {% if user == selected_user %}selected{% endif %}>{{ user }}</option>
+        {% endfor %}
+    </select>
+
+    <p style="margin-top:0; font-weight:600; color:#1A1A2E; font-size:14px;">Record a voice sample to authenticate</p>
+    <button type="button" id="recordBtn">🎙️ Record</button>
+    <button type="button" id="stopBtn" disabled>⏹️ Stop</button>
+    <p id="recordingStatus">Not recording.</p>
+    <div id="audioPreviewContainer"></div>
+
+    <p style="margin-top:20px;">Or upload an existing file instead:</p>
+    <input type="file" name="voice_sample" id="voice_sample" accept=".wav,.mp3">
+
+    <button type="submit">Authenticate voice</button>
+</form>
+
+<script>
+let mediaRecorder;
+let audioChunks = [];
+let recordedFile = null;
+
+const recordBtn = document.getElementById("recordBtn");
+const stopBtn = document.getElementById("stopBtn");
+const statusText = document.getElementById("recordingStatus");
+const fileInput = document.getElementById("voice_sample");
+const previewContainer = document.getElementById("audioPreviewContainer");
+
+recordBtn.addEventListener("click", async () => {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    mediaRecorder = new MediaRecorder(stream);
+    audioChunks = [];
+
+    mediaRecorder.ondataavailable = (e) => audioChunks.push(e.data);
+
+    mediaRecorder.onstop = () => {
+        const audioBlob = new Blob(audioChunks, { type: "audio/wav" });
+        recordedFile = new File([audioBlob], "auth_sample.wav", { type: "audio/wav" });
+
+        const dataTransfer = new DataTransfer();
+        dataTransfer.items.add(recordedFile);
+        fileInput.files = dataTransfer.files;
+
+        previewContainer.innerHTML = "";
+        const audioURL = URL.createObjectURL(audioBlob);
+        const audioElem = document.createElement("audio");
+        audioElem.controls = true;
+        audioElem.src = audioURL;
+        previewContainer.appendChild(audioElem);
+
+        stream.getTracks().forEach(track => track.stop());
+    };
+
+    mediaRecorder.start();
+    statusText.textContent = "🔴 Recording... speak now!";
+    recordBtn.disabled = true;
+    stopBtn.disabled = false;
+});
+
+stopBtn.addEventListener("click", () => {
+    mediaRecorder.stop();
+    statusText.textContent = "Recording stopped.";
+    recordBtn.disabled = false;
+    stopBtn.disabled = true;
+});
+
+document.getElementById("authForm").addEventListener("submit", (e) => {
+    if (!recordedFile && fileInput.files.length === 0) {
+        e.preventDefault();
+        alert("Please record a sample, or upload a file.");
+    }
+});
+</script>
+{% else %}
+<p>No users are registered yet. Please <a href="/register">register</a> first.</p>
+{% endif %}
+{% endblock %}
