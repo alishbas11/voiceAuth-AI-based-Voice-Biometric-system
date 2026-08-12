@@ -1,0 +1,387 @@
+/* ---------- Base reset & typography ---------- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Sora', -apple-system, 'Segoe UI', sans-serif;
+    background: #F5F4FF;
+    color: #1A1A2E;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+}
+
+/* ---------- Navigation bar ---------- */
+nav {
+    background-color: #ffffff;
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid #ECEAFB;
+}
+
+nav .brand {
+    font-weight: 700;
+    font-size: 17px;
+    color: #1A1A2E;
+    margin-right: auto;
+    letter-spacing: -0.2px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+nav .brand-accent {
+    color: #6D5FF3;
+}
+
+nav .brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background-color: #6D5FF3;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+}
+
+nav a {
+    color: #6B7280;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14.5px;
+    letter-spacing: 0.1px;
+    padding: 8px 18px;
+    border-radius: 20px;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+nav a:hover {
+    color: #6D5FF3;
+    background-color: #F0EEFE;
+}
+
+nav .nav-secure {
+    margin-left: 24px;
+    font-size: 12.5px;
+    color: #9CA3AF;
+    font-weight: 500;
+}
+
+/* ---------- Page container ---------- */
+.content {
+    max-width: 720px;
+    margin: 56px auto;
+    padding: 48px 52px;
+    background: #ffffff;
+    border: 1px solid #ECEAFB;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(75, 80, 120, 0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+h1 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    color: #1A1A2E;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+p {
+    color: #6B7280;
+    font-size: 15px;
+}
+
+/* ---------- Messages ---------- */
+.message {
+    padding: 14px 16px;
+    margin: 20px 0;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.7;
+    border-left: 4px solid transparent;
+}
+
+.success {
+    background-color: rgba(16, 185, 129, 0.08);
+    color: #065F46;
+    border-left-color: #10b981;
+}
+
+.error {
+    background-color: rgba(239, 68, 68, 0.08);
+    color: #991B1B;
+    border-left-color: #ef4444;
+}
+
+/* ---------- Challenge sentence box (Gemini) ---------- */
+.challenge-box {
+    background: #F0EEFE;
+    border: 1px solid #DAD4FB;
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin: 18px 0 24px;
+}
+
+.challenge-box .challenge-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #6D5FF3;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin: 0 0 6px;
+}
+
+.challenge-box .challenge-text {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1A1A2E;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* ---------- Forms ---------- */
+form {
+    margin-top: 28px;
+    position: relative;
+}
+
+form label {
+    font-weight: 600;
+    font-size: 13px;
+    color: #1A1A2E;
+    display: block;
+    margin-bottom: 7px;
+    letter-spacing: 0.1px;
+}
+
+form input[type="text"],
+form input[type="file"],
+form select {
+    width: 100%;
+    padding: 11px 14px;
+    margin-bottom: 22px;
+    border: 1px solid #E5E1FB;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    background-color: #FAFAFF;
+    color: #1A1A2E;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+form input[type="text"]::placeholder {
+    color: #9CA3AF;
+}
+
+form input[type="text"]:focus,
+form select:focus {
+    outline: none;
+    border-color: #6D5FF3;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(109, 95, 243, 0.15);
+}
+
+form select option {
+    background-color: #ffffff;
+    color: #1A1A2E;
+}
+
+form button {
+    background-color: #6D5FF3;
+    color: #ffffff;
+    border: none;
+    padding: 12px 26px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+    box-shadow: 0 8px 20px rgba(109, 95, 243, 0.25);
+}
+
+form button:hover {
+    background-color: #5B4EE0;
+    transform: translateY(-1px);
+}
+
+form button:active {
+    transform: translateY(0);
+}
+
+form button:disabled {
+    background-color: #C9C3F5;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+#recordBtn, #stopBtn {
+    background-color: #ffffff;
+    color: #6D5FF3;
+    border: 1px solid #DAD4FB;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+#recordBtn:hover, #stopBtn:hover {
+    background-color: #F0EEFE;
+}
+
+#recordBtn:disabled, #stopBtn:disabled {
+    color: #C9C3F5;
+    border-color: #ECEAFB;
+    cursor: not-allowed;
+}
+
+#recordingStatus, #sampleCount {
+    font-size: 13.5px;
+    color: #6B7280;
+    margin: 10px 0;
+}
+
+/* ---------- Home page hero ---------- */
+.hero {
+    text-align: left;
+    margin-bottom: 4px;
+    padding: 4px 0 8px;
+    position: relative;
+}
+
+.hero .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #6D5FF3;
+    background-color: #F0EEFE;
+    padding: 6px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: 34px;
+    color: #1A1A2E;
+}
+
+.hero p {
+    max-width: 480px;
+    margin: 0;
+    color: #6B7280;
+}
+
+/* ---------- Stats strip ---------- */
+.stats {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 36px;
+    padding: 24px 0;
+    border-top: 1px solid #ECEAFB;
+    border-bottom: 1px solid #ECEAFB;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat .stat-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1A1A2E;
+}
+
+.stat .stat-label {
+    font-size: 12px;
+    color: #9CA3AF;
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+/* ---------- Feature cards ---------- */
+.feature-cards {
+    display: flex;
+    gap: 18px;
+    margin-top: 32px;
+}
+
+.feature-card {
+    flex: 1;
+    background-color: #FAFAFF;
+    border: 1px solid #ECEAFB;
+    border-radius: 16px;
+    padding: 26px 22px;
+    text-align: left;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.feature-card:hover {
+    background-color: #ffffff;
+    box-shadow: 0 10px 28px rgba(109, 95, 243, 0.12);
+    transform: translateY(-3px);
+}
+
+.feature-card .icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin-bottom: 14px;
+    background-color: #F0EEFE;
+}
+
+.feature-card h3 {
+    margin: 0 0 6px;
+    color: #1A1A2E;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.feature-card p {
+    font-size: 13.5px;
+    color: #6B7280;
+    margin-bottom: 18px;
+    line-height: 1.5;
+}
+
+.feature-card a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #6D5FF3;
+}
+
+.feature-card a::after {
+    content: "→";
+}
+
+.feature-card a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Footer ---------- */
+footer {
+    text-align: center;
+    padding: 24px;
+    color: #9CA3AF;
+    font-size: 13px;
+}
